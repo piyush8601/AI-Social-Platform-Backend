@@ -34,11 +34,7 @@ The API base URL is `http://localhost:3000/api/v1`. Swagger documentation is ava
 | `NODE_ENV` | No | `development`, `production`, or `test`; defaults to `development` |
 | `PORT` | No | API port; defaults to `3000` |
 | `FRONTEND_URL` | No | CORS origin; defaults to `http://localhost:5173` |
-| `DATABASE_HOST` | Yes | PostgreSQL hostname |
-| `DATABASE_PORT` | No | PostgreSQL port; defaults to `5432` |
-| `DATABASE_USER` | Yes | PostgreSQL username |
-| `DATABASE_PASSWORD` | Yes | PostgreSQL password; empty is permitted when intentionally configured |
-| `DATABASE_NAME` | Yes | Database name |
+| `DATABASE_URL` | Yes | PostgreSQL connection URL, e.g. `postgresql://user:password@localhost:5432/social_ai` |
 | `REDIS_HOST` | No | Redis hostname; defaults to `localhost` |
 | `REDIS_PORT` | No | Redis port; defaults to `6379` |
 | `REDIS_PASSWORD` | No | Redis password, if configured |
@@ -52,6 +48,8 @@ The API base URL is `http://localhost:3000/api/v1`. Swagger documentation is ava
 | `AI_TIMEOUT` | No | AI request deadline in milliseconds; defaults to `30000` |
 
 Environment values are validated at startup. The local `.env` file is loaded outside production; inject production values through the deployment environment or secret store.
+
+If `DATABASE_URL` contains `sslmode=prefer`, `sslmode=require`, or `sslmode=verify-ca`, the API normalizes it to `sslmode=verify-full` to preserve the current `pg` driver behavior explicitly.
 
 ## Routes
 

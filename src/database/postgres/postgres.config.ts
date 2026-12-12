@@ -1,18 +1,26 @@
-
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { ConfigService } from '@nestjs/config';
 import { join } from 'node:path';
 
+function getDatabaseUrl(config: ConfigService): string {
+  const databaseUrl = config.getOrThrow<string>('DATABASE_URL');
+  const parsedUrl = new URL(databaseUrl);
+  const sslMode = parsedUrl.searchParams.get('sslmode')?.toLowerCase();
+
+  if (sslMode && ['prefer', 'require', 'verify-ca'].includes(sslMode)) {
+    parsedUrl.searchParams.set('sslmode', 'verify-full');
+  }
+
+  return parsedUrl.toString();
+}
+
 export const getPostgresConfig = (config: ConfigService): TypeOrmModuleOptions => ({
   type: 'postgres',
-  host: config.get<string>('DATABASE_HOST'),
-  port: config.get<number>('DATABASE_PORT', 5432),
-  username: config.get<string>('DATABASE_USER'),
-  password: config.get<string>('DATABASE_PASSWORD'),
-  database: config.get<string>('DATABASE_NAME'),
+  url: getDatabaseUrl(config),
 
   entities: [join(__dirname, '..', 'models', '*.entity{.ts,.js}')],
-
   synchronize: config.get('NODE_ENV') === 'development',
   logging: config.get('NODE_ENV') === 'development',
+  retryAttempts: 5,
+  retryDelay: 3000,
 });
