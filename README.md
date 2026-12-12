@@ -35,9 +35,7 @@ The API base URL is `http://localhost:3000/api/v1`. Swagger documentation is ava
 | `PORT` | No | API port; defaults to `3000` |
 | `FRONTEND_URL` | No | CORS origin; defaults to `http://localhost:5173` |
 | `DATABASE_URL` | Yes | PostgreSQL connection URL, e.g. `postgresql://user:password@localhost:5432/social_ai` |
-| `REDIS_HOST` | No | Redis hostname; defaults to `localhost` |
-| `REDIS_PORT` | No | Redis port; defaults to `6379` |
-| `REDIS_PASSWORD` | No | Redis password, if configured |
+| `REDIS_URL` | Yes | Redis connection URL, e.g. `redis://localhost:6379` or `rediss://user:password@host:port/0` for TLS |
 | `JWT_SECRET` | Yes | Random secret of at least 32 characters; authentication flows are not currently implemented |
 | `AI_BASE_URL` | Yes | OpenAI-compatible provider URL, such as `https://api.groq.com/openai/v1` |
 | `AI_API_KEY` | Yes | Provider API key |
